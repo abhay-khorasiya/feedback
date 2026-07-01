@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}Feedback System{% endblock %}</title>
+
+
+</head>
+<body>
+
+    {% with message = get_flash_messages() %}
+    {% if message %}
+    <ul style="color: green;">
+        {% for msg in messages %}
+        <li>{{msg}}</li>
+        {% endfor %}
+
+    </ul>
+    {% endwif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    <p>&copy; 2026 Feedback System</p>
+</footer>
+
+</body>
+</html>
